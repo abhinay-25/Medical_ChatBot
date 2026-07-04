@@ -1,201 +1,192 @@
-# 📅 AI Medical Assistant Chatbot — RAG-based Application
+# 🏥 Medical ChatBot — RAG-based AI Assistant
 
 ![Medical Assistant Thumbnail](./assets/medicalAssistant.png)
 
-> 🎥 **Watch the full project walkthrough:** [YouTube Video](https://youtu.be/BOhKnkrr4Yc)
->
-> 🗂️ **Architecture PDF:** [View Architecture](./assets/MedicalAssistant.pdf)
+> **Built by [Abhinay Palle](https://github.com/abhinay-25)**
+> 📧 palleabhinay462@gmail.com
 
 ---
 
 ## 🧠 Project Overview
 
-This application is a **Medical Domain Chatbot** built using **Retrieval-Augmented Generation (RAG)**. It allows users to upload their own medical documents (e.g., textbooks, reports), and the system intelligently answers queries by retrieving the most relevant content before generating a final response.
+**Medical ChatBot** is an intelligent **AI-powered medical assistant** built using **Retrieval-Augmented Generation (RAG)**. It allows users to upload their own medical documents (e.g., textbooks, lab reports, clinical notes), and the system answers queries by retrieving the most relevant content before generating a precise, context-aware response — reducing hallucinations dramatically compared to vanilla LLMs.
+
+This project was designed and developed entirely by **Abhinay Palle** as part of an exploration into applied AI and NLP in the healthcare domain.
 
 ---
 
 ## 🎓 What is RAG?
 
-**RAG (Retrieval-Augmented Generation)** enhances language models by supplying relevant external context from a knowledge base, preventing hallucinations and improving accuracy, especially for factual or specialized domains like **medicine**.
+**RAG (Retrieval-Augmented Generation)** enhances language models by supplying relevant external context retrieved from a knowledge base. Instead of relying solely on the model's training data, RAG fetches the most semantically relevant chunks from uploaded documents and feeds them as context before generating the answer — making it highly accurate for specialized domains like **medicine**.
 
 ---
 
-## 🔄 Architecture
+## 🔄 System Architecture
 
 ```
-User Input
+User Query
    ↓
-Query Embedding → Pinecone Vector DB ← Embedded Chunks ← Chunking ← PDF Loader
+Query Embedding (Google Generative AI)
    ↓
-Retrieved Docs
+Pinecone Vector DB  ←  Embedded Chunks  ←  Semantic Chunking  ←  PDF Loader
    ↓
-     RAG Chain (Groq + LangChain)
+Retrieved Relevant Docs
    ↓
-LLM-generated Answer
+RAG Chain (Groq LLaMA3-70B + LangChain)
+   ↓
+LLM-generated Answer  →  Streamlit UI
 ```
 
-For a detailed view, refer to the **[MedicalAssistant.pdf](./assets/MedicalAssistant.pdf)**
+For a detailed architecture view, see **[MedicalAssistant.pdf](./assets/MedicalAssistant.pdf)**
 
 ---
 
-## 📚 Features
+## ✨ Features
 
-- Upload medical PDFs (notes, books, etc.)
-- Auto-extracts text and splits into semantic chunks
-- Embeds using Google/BGE embeddings
-- Stores vectors in **Pinecone DB**
-- Uses **Groq's LLaMA3-70B** via LangChain
-- FastAPI backend with endpoints for file upload and Q\&A
+- 📄 Upload one or more medical PDFs (notes, books, research papers)
+- 🔍 Auto-extracts text and splits into semantic chunks
+- 🧬 Embeds chunks using **Google Generative AI** embeddings
+- 🗄️ Stores and retrieves vectors via **Pinecone Vector DB**
+- 🤖 Generates accurate answers using **Groq's LLaMA3-70B** model
+- ⚡ FastAPI backend with clean REST endpoints
+- 🖥️ Streamlit-based interactive chat UI with download history support
+- 🌐 Deployable on **Render**
 
 ---
 
 ## 🌐 Tech Stack
 
-| Component  | Tech Used                  |
-| ---------- | -------------------------- |
-| LLM        | Groq API (LLaMA3-70B)      |
-| Embeddings | Google Generative AI / BGE |
-| Vector DB  | Pinecone                   |
-| Framework  | LangChain                  |
-| Backend    | FastAPI                    |
-| Deployment | Render                     |
+| Component    | Technology                      |
+|--------------|---------------------------------|
+| LLM          | Groq API (LLaMA3-70B)           |
+| Embeddings   | Google Generative AI / BGE      |
+| Vector DB    | Pinecone                        |
+| Framework    | LangChain                       |
+| Backend      | FastAPI (Python)                |
+| Frontend     | Streamlit                       |
+| Deployment   | Render                          |
+| Package Mgr  | uv                              |
 
 ---
 
-## 📚 API Endpoints
+## 📡 API Endpoints
 
 ```http
-POST /upload_pdfs/ --- Upload one or more PDF files
-
-POST /ask/ --- Ask a question --- Form field: `question`
-
+POST /upload_pdfs/    →  Upload one or more PDF files
+POST /ask/            →  Ask a question (form field: `question`)
 ```
 
 ---
 
-## 📁 Folder Structure
+## 📁 Project Structure
 
 ```
-└── 📁assets
-    ├── DIABETES.pdf
-    ├── MedicalAssistant.pdf
-    └── medicalAssistant.png
-```
-
-```
-└── 📁client
-    └── 📁__pycache__
-        ├── config.cpython-311.pyc
-    └── 📁components
-        └── 📁__pycache__
-            ├── chatUI.cpython-311.pyc
-            ├── history_download.cpython-311.pyc
-            ├── upload.cpython-311.pyc
-        ├── chatUI.py
-        ├── history_download.py
-        ├── upload.py
-    └── 📁utils
-        └── 📁__pycache__
-            ├── api.cpython-311.pyc
-        ├── api.py
-    ├── app.py
-    ├── config.py
-    └── requirements.txt
-```
-
-```
-└── 📁server
-    └── 📁__pycache__
-        ├── logger.cpython-311.pyc
-        ├── main.cpython-311.pyc
-        ├── test.cpython-311.pyc
-    └── 📁middlewares
-        └── 📁__pycache__
-            ├── exception_handlers.cpython-311.pyc
-        ├── exception_handlers.py
-    └── 📁modules
-        └── 📁__pycache__
-            ├── llm.cpython-311.pyc
-            ├── load_vectorstore.cpython-311.pyc
-            ├── query_handlers.cpython-311.pyc
-        ├── llm.py
-        ├── load_vectorstore.py
-        ├── pdf_handlers.py
-        ├── query_handlers.py
-    └── 📁routes
-        └── 📁__pycache__
-            ├── ask_question.cpython-311.pyc
-            ├── upload_pdfs.cpython-311.pyc
-        ├── ask_question.py
-        ├── upload_pdfs.py
-    └── 📁uploaded_docs
-        ├── DIABETES.pdf
-        ├── Supratim Nag - LOR.pdf
-    ├── .env
-    ├── logger.py
-    ├── main.py
-    ├── requirements.txt
-    └── test.py
+Medical_ChatBot/
+├── assets/
+│   ├── DIABETES.pdf
+│   ├── MedicalAssistant.pdf
+│   └── medicalAssistant.png
+├── client/
+│   ├── components/
+│   │   ├── chatUI.py
+│   │   ├── history_download.py
+│   │   └── upload.py
+│   ├── utils/
+│   │   └── api.py
+│   ├── app.py
+│   ├── config.py
+│   └── requirements.txt
+├── server/
+│   ├── middlewares/
+│   │   └── exception_handlers.py
+│   ├── modules/
+│   │   ├── llm.py
+│   │   ├── load_vectorstore.py
+│   │   ├── pdf_handlers.py
+│   │   └── query_handlers.py
+│   ├── routes/
+│   │   ├── ask_question.py
+│   │   └── upload_pdfs.py
+│   ├── logger.py
+│   ├── main.py
+│   └── requirements.txt
+├── main.py
+├── smoke_test.py
+└── README.md
 ```
 
 ---
 
 ## ⚡ Quick Setup
 
+### 🔧 Backend (Server)
+
 ```bash
-# Clone the repo
-$ git clone https://github.com/snsupratim/medicalAssistant.git
-$ cd medicalAssistant/server
+# Clone the repository
+git clone https://github.com/abhinay-25/Medical_ChatBot.git
+cd Medical_ChatBot/server
 
-# Create virtual env
-$ uv venv
-$ .venv/bin/activate  # Windows: venv\Scripts\activate
-
-# Install dependencies
-$ uv pip install -r requirements.txt
-
-# Set environment variables (.env)
-GOOGLE_API_KEY=...
-GROQ_API_KEY=...
-PINECONE_API_KEY=...
-
-# Run the server
-$ uvicorn main:app --reload --port 8000
-
-
-$ cd medicalAssistant/client
-
-# Create virtual env
-$ uv venv
-$ .venv/bin/activate  # Windows: venv\Scripts\activate
+# Create virtual environment
+uv venv
+# Activate (Windows)
+.venv\Scripts\activate
 
 # Install dependencies
-$ uv pip install -r requirements.txt
+uv pip install -r requirements.txt
 
-# Run the server
-$ streamlit run app.py
+# Configure environment variables — create a .env file
+GOOGLE_API_KEY=your_google_api_key
+GROQ_API_KEY=your_groq_api_key
+PINECONE_API_KEY=your_pinecone_api_key
+
+# Start the server
+uvicorn main:app --reload --port 8000
+```
+
+### 🖥️ Frontend (Client)
+
+```bash
+cd Medical_ChatBot/client
+
+# Create virtual environment
+uv venv
+.venv\Scripts\activate
+
+# Install dependencies
+uv pip install -r requirements.txt
+
+# Launch the Streamlit app
+streamlit run app.py
 ```
 
 ---
 
 ## 🌐 Deployment
 
-- Hosted on [Render](https://render.com)
-- Configure `start command` as:
+Deployed on [Render](https://render.com). Start command:
 
-  ```bash
-  uvicorn main:app --host 0.0.0.0 --port 10000
-  ```
+```bash
+uvicorn main:app --host 0.0.0.0 --port 10000
+```
 
 ---
 
-## 🌟 Credits
+## 👨‍💻 About the Developer
 
-- Built by Supratim Nag
-- Inspired by LangChain, Groq, Pinecone, and FastAPI ecosystems
+| | |
+|---|---|
+| **Name** | Abhinay Palle |
+| **GitHub** | [@abhinay-25](https://github.com/abhinay-25) |
+| **Email** | palleabhinay462@gmail.com |
+
+This project is part of my journey into **AI/ML**, **NLP**, and **applied healthcare technology**. Feel free to reach out for collaborations or queries!
 
 ---
 
 ## 🎉 License
 
-This project is licensed under the MIT License.
+This project is licensed under the **MIT License** — see the [LICENSE](LICENSE) file for details.
+
+---
+
+⭐ *If you found this helpful, please give the repo a star!*
